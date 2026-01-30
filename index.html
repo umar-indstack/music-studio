@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Resonance | Music Recording Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { overflow-x:hidden; }
+body { font-family:'Lora',serif; background:#0d0a0f; color:#e8e4ec; line-height:1.65; overflow-x:hidden; width:100%; }
+img { max-width:100%; height:auto; display:block; }
+img[src=""], img:not([src]) { opacity:0; }
+
+header { background:rgba(13,10,15,0.9); backdrop-filter:blur(12px); position:sticky; top:0; z-index:1000; border-bottom:1px solid rgba(212,175,55,0.15); }
+.header-wrap { max-width:1100px; margin:0 auto; padding:22px 36px; display:flex; align-items:center; justify-content:space-between; }
+.logo { font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:700; color:#d4af37; letter-spacing:-0.02em; }
+.nav { display:flex; gap:28px; list-style:none; }
+.nav a { color:rgba(232,228,236,0.85); text-decoration:none; font-family:'Space Grotesk',sans-serif; font-weight:500; font-size:14px; transition:color .2s; }
+.nav a:hover { color:#d4af37; }
+.cta-btn { padding:12px 24px; background:#d4af37; color:#0d0a0f; border:none; border-radius:8px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; cursor:pointer; text-decoration:none; display:inline-block; transition:background .2s, transform .2s; }
+.cta-btn:hover { background:#e5c44a; transform:translateY(-2px); }
+.mob-menu { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; }
+.mob-menu span { width:26px; height:2px; background:#d4af37; border-radius:1px; }
+
+.hero-split { min-height:85vh; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:60px; max-width:1200px; margin:0 auto; padding:80px 36px 60px; }
+.hero-left h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(42px,5.5vw,64px); font-weight:700; line-height:1.1; color:#fff; margin-bottom:24px; letter-spacing:-0.02em; }
+.hero-left .tag { display:inline-block; padding:8px 18px; background:rgba(212,175,55,0.15); color:#d4af37; border-radius:6px; font-family:'Space Grotesk',sans-serif; font-size:13px; font-weight:600; margin-bottom:20px; text-transform:uppercase; letter-spacing:0.06em; }
+.hero-left p { font-size:18px; color:rgba(232,228,236,0.75); margin-bottom:32px; max-width:480px; }
+.hero-right { position:relative; border-radius:16px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,0.4); }
+.hero-right img { width:100%; height:400px; object-fit:cover; }
+
+.services-sec { padding:100px 36px; background:linear-gradient(180deg,#0d0a0f 0%,#151019 50%,#0d0a0f 100%); }
+.section-title { text-align:center; margin-bottom:56px; }
+.section-title h2 { font-family:'Space Grotesk',sans-serif; font-size:clamp(32px,4vw,44px); font-weight:700; color:#fff; margin-bottom:12px; }
+.section-title p { font-style:italic; color:rgba(232,228,236,0.6); font-size:17px; }
+.svc-cards { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+.svc-card { background:rgba(212,175,55,0.06); border:1px solid rgba(212,175,55,0.2); border-radius:14px; padding:36px; transition:border-color .2s, transform .2s; }
+.svc-card:hover { border-color:rgba(212,175,55,0.5); transform:translateY(-4px); }
+.svc-card .icon { width:56px; height:56px; background:linear-gradient(135deg,rgba(212,175,55,0.3),rgba(212,175,55,0.1)); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:28px; margin-bottom:20px; }
+.svc-card h3 { font-family:'Space Grotesk',sans-serif; font-size:20px; font-weight:600; color:#fff; margin-bottom:10px; }
+.svc-card p { font-size:15px; color:rgba(232,228,236,0.7); line-height:1.6; }
+
+.rooms { padding:100px 36px; }
+.rooms-inner { max-width:1100px; margin:0 auto; }
+.rooms-inner h2 { font-family:'Space Grotesk',sans-serif; font-size:clamp(32px,4vw,44px); font-weight:700; color:#fff; margin-bottom:12px; text-align:center; }
+.rooms-inner .sub { text-align:center; color:rgba(232,228,236,0.6); margin-bottom:48px; }
+.rooms-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:32px; }
+.room-card { border-radius:14px; overflow:hidden; position:relative; aspect-ratio:16/10; }
+.room-card img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+.room-card:hover img { transform:scale(1.05); }
+.room-card .label { position:absolute; bottom:0; left:0; right:0; padding:24px; background:linear-gradient(transparent,rgba(0,0,0,0.85)); font-family:'Space Grotesk',sans-serif; font-size:20px; font-weight:600; color:#fff; }
+
+.testimonial { padding:100px 36px; background:rgba(212,175,55,0.04); border-top:1px solid rgba(212,175,55,0.1); border-bottom:1px solid rgba(212,175,55,0.1); }
+.test-inner { max-width:700px; margin:0 auto; text-align:center; }
+.test-inner blockquote { font-size:22px; font-style:italic; color:rgba(232,228,236,0.9); line-height:1.7; margin-bottom:24px; }
+.test-inner .author { font-family:'Space Grotesk',sans-serif; font-weight:600; color:#d4af37; font-size:16px; }
+
+.testimonial-grid { padding:80px 36px; background:#0d0a0f; }
+.test-grid-inner { max-width:1100px; margin:0 auto; }
+.test-grid-inner h2 { font-family:'Space Grotesk',sans-serif; font-size:clamp(28px,3.5vw,36px); font-weight:700; color:#fff; margin-bottom:12px; text-align:center; }
+.test-grid-inner .sub { text-align:center; color:rgba(232,228,236,0.6); margin-bottom:40px; font-style:italic; }
+.test-cards { display:grid; grid-template-columns:repeat(2,1fr); gap:28px; }
+.test-card-studio { background:rgba(212,175,55,0.06); border:1px solid rgba(212,175,55,0.2); border-radius:14px; padding:36px; }
+.test-card-studio blockquote { font-size:17px; font-style:italic; color:rgba(232,228,236,0.85); line-height:1.7; margin-bottom:20px; }
+.test-card-studio .author { font-family:'Space Grotesk',sans-serif; font-weight:600; color:#d4af37; font-size:15px; }
+.test-card-studio .role { font-size:14px; color:rgba(232,228,236,0.5); margin-top:4px; }
+
+.gear-strip { padding:60px 36px; background:#151019; border-top:1px solid rgba(212,175,55,0.1); }
+.gear-inner { max-width:1100px; margin:0 auto; text-align:center; }
+.gear-inner h3 { font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:600; color:rgba(232,228,236,0.5); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:24px; }
+.gear-list { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+.gear-list span { padding:10px 20px; background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.2); border-radius:8px; font-size:14px; color:rgba(232,228,236,0.8); }
+
+.booking-cta { padding:100px 36px; text-align:center; }
+.booking-cta h2 { font-family:'Space Grotesk',sans-serif; font-size:clamp(32px,4vw,44px); font-weight:700; color:#fff; margin-bottom:16px; }
+.booking-cta p { color:rgba(232,228,236,0.75); margin-bottom:32px; font-size:18px; }
+
+footer { padding:56px 36px 28px; border-top:1px solid rgba(255,255,255,0.06); }
+.footer-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:48px; margin-bottom:40px; }
+.footer-inner h4 { font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:600; color:#d4af37; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:16px; }
+.footer-inner p, .footer-inner a { color:rgba(232,228,236,0.6); text-decoration:none; font-size:14px; display:block; margin-bottom:8px; transition:color .2s; }
+.footer-inner a:hover { color:#d4af37; }
+.footer-copy { text-align:center; padding-top:24px; border-top:1px solid rgba(255,255,255,0.06); color:rgba(232,228,236,0.4); font-size:13px; }
+
+@media (max-width:900px) {
+  .hero-split { grid-template-columns:1fr; gap:40px; padding:60px 24px 50px; }
+  .hero-right { max-height:320px; }
+  .hero-right img { height:320px; }
+  .svc-cards { grid-template-columns:1fr; }
+  .rooms-grid { grid-template-columns:1fr; }
+  .footer-inner { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:768px) {
+  .nav { position:fixed; top:0; right:-100%; width:280px; height:100vh; background:#151019; flex-direction:column; padding:80px 28px 28px; gap:20px; transition:right .3s; z-index:999; border-left:1px solid rgba(212,175,55,0.2); }
+  .nav.active { right:0; }
+  .mob-menu { display:flex; }
+  .services-sec, .rooms, .testimonial, .testimonial-grid, .booking-cta { padding:60px 24px; }
+  .test-cards { grid-template-columns:1fr; }
+  .gear-strip { padding:40px 24px; }
+  .footer-inner { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-wrap">
+    <div class="logo">Resonance</div>
+    <ul class="nav" id="nav">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#rooms">Studios</a></li>
+      <li><a href="#book">Book</a></li>
+    </ul>
+    <a class="cta-btn" href="#book">Book a Session</a>
+    <button class="mob-menu" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero-split" id="home">
+  <div class="hero-left">
+    <span class="tag">Recording • Mixing • Mastering</span>
+    <h1>Where sound becomes music.</h1>
+    <p>Two world-class rooms, vintage and modern gear, and engineers who care. Book a session and make your next record at Resonance.</p>
+    <a class="cta-btn" href="#book">Book a Session</a>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=800&q=80" alt="Studio">
+  </div>
+</section>
+
+<section class="services-sec" id="services">
+  <div class="section-title">
+    <h2>What we offer</h2>
+    <p>Full-service recording and production</p>
+  </div>
+  <div class="svc-cards">
+    <div class="svc-card">
+      <div class="icon">🎙️</div>
+      <h3>Recording</h3>
+      <p>Tracking for bands, vocals, and instruments in our live room and vocal booth with pro mics and outboard.</p>
+    </div>
+    <div class="svc-card">
+      <div class="icon">🎚️</div>
+      <h3>Mixing</h3>
+      <p>In-the-box and hybrid mixing with analog summing and a treated control room for accurate decisions.</p>
+    </div>
+    <div class="svc-card">
+      <div class="icon">📀</div>
+      <h3>Mastering</h3>
+      <p>Release-ready masters for streaming and physical. Loudness, consistency, and quality you can hear.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rooms" id="rooms">
+  <div class="rooms-inner">
+    <h2>Our rooms</h2>
+    <p class="sub">Two studios built for different vibes</p>
+    <div class="rooms-grid">
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=800&q=80" alt="Studio A">
+        <div class="label">Studio A — Live room & control</div>
+      </div>
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=800&q=80" alt="Studio B">
+        <div class="label">Studio B — Vocal & overdubs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial">
+  <div class="test-inner">
+    <blockquote>"The best sounding room we've tracked in. The team understood exactly what we were going for."</blockquote>
+    <p class="author">— Artist name, band</p>
+  </div>
+</section>
+
+<section class="testimonial-grid">
+  <div class="test-grid-inner">
+    <h2>What artists say</h2>
+    <p class="sub">From bands and artists who've recorded with us</p>
+    <div class="test-cards">
+      <div class="test-card-studio">
+        <blockquote>"We tracked our whole album here. The live room is incredible — natural reverb, great sight lines. Mixing was a dream."</blockquote>
+        <div class="author">Jake Rivers</div>
+        <div class="role">The Midnight Sound</div>
+      </div>
+      <div class="test-card-studio">
+        <blockquote>"Came in for vocals and ended up doing strings too. The engineers know their gear and how to get the best take."</blockquote>
+        <div class="author">Luna Hayes</div>
+        <div class="role">Solo artist</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gear-strip">
+  <div class="gear-inner">
+    <h3>Gear & outboard</h3>
+    <div class="gear-list">
+      <span>Neve 1073</span>
+      <span>API 550</span>
+      <span>SSL Bus+</span>
+      <span>U87 / C414</span>
+      <span>Pro Tools HDX</span>
+      <span>Neumann M49</span>
+      <span>Pultec EQP-1A</span>
+      <span>LA-2A</span>
+    </div>
+  </div>
+</section>
+
+<section class="booking-cta" id="book">
+  <h2>Ready to record?</h2>
+  <p>Check availability and book your session. We'll get back within 24 hours.</p>
+  <a class="cta-btn" href="mailto:book@resonance.studio">book@resonance.studio</a>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>Resonance</h4>
+      <p>Music recording studio. Recording, mixing, and mastering.</p>
+    </div>
+    <div>
+      <h4>Studio</h4>
+      <a href="#services">Services</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#book">Book</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="mailto:book@resonance.studio">book@resonance.studio</a>
+      <p>+1 (555) 234-5678</p>
+      <p>789 Sound Ave, Music Row</p>
+    </div>
+  </div>
+  <div class="footer-copy"><p>&copy; 2025 Resonance. All rights reserved.</p></div>
+</footer>
+
+<script>
+document.getElementById('menuBtn').addEventListener('click', function(){ document.getElementById('nav').classList.toggle('active'); });
+document.querySelectorAll('.nav a').forEach(function(a){ a.addEventListener('click', function(){ document.getElementById('nav').classList.remove('active'); }); });
+</script>
+</body>
+</html>
